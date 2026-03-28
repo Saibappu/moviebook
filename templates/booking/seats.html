@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Select Seats | MovieBook{% endblock %}
+{% block extra_head %}
+<script defer src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script defer src="{{ url_for('static', filename='js/seat_map.js') }}"></script>
+{% endblock %}
+{% block content %}
+<section class="section container seat-layout"
+         data-show-id="{{ show.id }}"
+         data-show-price="{{ show.price }}"
+         data-movie-title="{{ show.movie.title }}"
+         data-razorpay-key="{{ razorpay_key }}">
+    <div class="seat-stage">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow">Seat Selection</p>
+                <h1>{{ show.movie.title }}</h1>
+                <p class="seat-subline">{{ show.screen }} • {{ show.datetime.strftime('%d %b %Y • %I:%M %p') }}</p>
+            </div>
+        </div>
+
+        <div class="screen-visual">Screen This Way</div>
+
+        <div class="seat-legend">
+            <span><i class="legend-dot available"></i>Available</span>
+            <span><i class="legend-dot selected"></i>Selected</span>
+            <span><i class="legend-dot booked"></i>Booked</span>
+            <span><i class="legend-dot locked"></i>Locked</span>
+        </div>
+
+        <div id="seatGrid" class="seat-grid"></div>
+    </div>
+
+    <aside class="booking-sidebar">
+        <div class="sidebar-card">
+            <p class="eyebrow">Order Summary</p>
+            <h2>Your seats</h2>
+            <p id="selectedSeatsText" class="selected-seats-text">No seats selected</p>
+            <div class="price-row">
+                <span>Ticket price</span>
+                <strong>INR {{ '%.0f'|format(show.price) }}</strong>
+            </div>
+            <div class="price-row">
+                <span>Seats</span>
+                <strong id="selectedSeatCount">0</strong>
+            </div>
+            <div class="price-row total">
+                <span>Total</span>
+                <strong id="totalAmount">INR 0</strong>
+            </div>
+            <div id="lockTimer" class="lock-timer hidden">Lock expires in <span id="timerText">10:00</span></div>
+            <button id="payButton" class="btn btn-primary btn-block" type="button" {% if not payments_enabled %}disabled{% endif %}>Proceed to Pay</button>
+            {% if not payments_enabled %}
+            <p class="page-note compact">Add your Razorpay test key and secret in `.env` to enable checkout.</p>
+            {% endif %}
+        </div>
+    </aside>
+</section>
+
+<script id="seatPayload" type="application/json">{{ seat_data|tojson }}</script>
+{% endblock %}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            color: #111;
+            margin: 0;
+            padding: 24px;
+            background: #f4f4f4;
+        }
+        .ticket {
+            background: white;
+            border: 2px solid #e50914;
+            border-radius: 24px;
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #111 0%, #2b0d10 100%);
+            color: white;
+            padding: 24px;
+        }
+        .brand {
+            font-size: 28px;
+            font-weight: 700;
+            margin: 0 0 8px;
+        }
+        .content {
+            padding: 24px;
+        }
+        .meta {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .meta td {
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+        .label {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #666;
+            letter-spacing: 1px;
+        }
+        .value {
+            font-size: 16px;
+            font-weight: 700;
+        }
+        .barcode {
+            font-family: "Courier New", monospace;
+            letter-spacing: 3px;
+            font-size: 20px;
+            margin-top: 24px;
+        }
+        .poster {
+            width: 90px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="ticket">
+        <div class="header">
+            <p class="brand">MovieBook</p>
+            <p>Premium Movie Ticket</p>
+        </div>
+        <div class="content">
+            {% if movie.poster_url %}
+            <img src="{{ movie.poster_url }}" class="poster" alt="{{ movie.title }} poster">
+            {% endif %}
+            <table class="meta">
+                <tr><td class="label">Movie</td><td class="value">{{ movie.title }}</td></tr>
+                <tr><td class="label">Guest</td><td class="value">{{ user.name }}</td></tr>
+                <tr><td class="label">Show</td><td class="value">{{ show.datetime.strftime('%d %b %Y • %I:%M %p') }}</td></tr>
+                <tr><td class="label">Screen</td><td class="value">{{ show.screen }}</td></tr>
+                <tr><td class="label">Seats</td><td class="value">{{ seat_text }}</td></tr>
+                <tr><td class="label">Amount</td><td class="value">INR {{ '%.2f'|format(booking.total_amount) }}</td></tr>
+            </table>
+            <div class="barcode">MB-{{ booking.id }}-{{ booking.user_id }}-{{ booking.show_id }}</div>
+        </div>
+    </div>
+</body>
+</html>

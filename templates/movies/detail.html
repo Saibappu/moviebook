@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{{ movie.title }} | MovieBook{% endblock %}
+{% block content %}
+<section class="movie-detail-shell">
+    <div class="movie-backdrop" style="background-image:url('{{ movie.backdrop_url or movie.poster_url or '' }}');"></div>
+    <div class="container movie-detail">
+        <div class="detail-poster {% if not movie.poster_url %}poster-fallback{% endif %}">
+            {% if movie.poster_url %}
+            <img src="{{ movie.poster_url }}" alt="{{ movie.title }} poster" onerror="this.parentElement.classList.add('poster-fallback'); this.remove();">
+            {% endif %}
+        </div>
+        <div class="detail-copy">
+            <p class="eyebrow">Now Showing</p>
+            <h1>{{ movie.title }}</h1>
+            <div class="detail-meta">
+                <span>{{ movie.genre or 'Featured' }}</span>
+                <span>{{ movie.language or 'EN' }}</span>
+                <span>{{ movie.duration or '120' }} mins</span>
+                <span>{{ '%.1f'|format(movie.rating or 0) }}/10</span>
+            </div>
+            <p class="detail-description">{{ movie.description }}</p>
+        </div>
+    </div>
+</section>
+
+<section class="section container">
+    <div class="section-head">
+        <div>
+            <p class="eyebrow">Showtimes</p>
+            <h2>Choose your preferred screening</h2>
+        </div>
+    </div>
+    <div class="showtime-grid">
+        {% for show in shows %}
+        <a class="showtime-card" href="{{ url_for('booking.seats', show_id=show.id) }}">
+            <span class="showtime-screen">{{ show.screen }}</span>
+            <strong>{{ show.datetime.strftime('%d %b %Y') }}</strong>
+            <span>{{ show.datetime.strftime('%I:%M %p') }}</span>
+            <span class="showtime-price">INR {{ '%.0f'|format(show.price) }}</span>
+        </a>
+        {% endfor %}
+    </div>
+    {% if not payments_enabled %}
+    <p class="page-note">Razorpay keys are not configured yet, so checkout is disabled for now. You can still browse the full catalog.</p>
+    {% endif %}
+</section>
+{% endblock %}

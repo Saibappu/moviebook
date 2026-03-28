@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Register | MovieBook{% endblock %}
+{% block content %}
+<section class="auth-shell">
+    <div class="auth-card">
+        <p class="eyebrow">Create Account</p>
+        <h1>Create your account</h1>
+        <p class="auth-lead">Book seats in seconds, keep your tickets in one place, and pick up where you left off.</p>
+        <form method="post" class="auth-form">
+            <label>Full name
+                <input type="text" name="name" placeholder="Your name" required>
+            </label>
+            <label>Email
+                <input type="email" name="email" placeholder="you@example.com" required>
+            </label>
+            <label>Password
+                <input type="password" name="password" placeholder="Create a secure password" required>
+            </label>
+            <button type="submit" class="btn btn-primary">Create account</button>
+        </form>
+        <p class="auth-meta">Already have an account? <a href="{{ url_for('auth.login') }}">Sign in</a></p>
+    </div>
+</section>
+{% endblock %}

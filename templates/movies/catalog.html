@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Now Showing | MovieBook{% endblock %}
+{% block content %}
+{% if featured_movie %}
+<section class="hero {% if not (featured_movie.backdrop_url or featured_movie.poster_url) %}hero-no-image{% endif %}" style="background-image:linear-gradient(90deg, rgba(10,10,10,.94) 0%, rgba(10,10,10,.82) 45%, rgba(10,10,10,.35) 100%), url('{{ featured_movie.backdrop_url or featured_movie.poster_url or '' }}');">
+    <div class="container hero-grid">
+        <div class="hero-copy">
+            <p class="eyebrow">Now Showing</p>
+            <h1>{{ featured_movie.title }}</h1>
+            <p>{{ featured_movie.description }}</p>
+            <div class="hero-meta">
+                <span>{{ featured_movie.genre or 'Cinema Premiere' }}</span>
+                <span>{{ featured_movie.language or 'EN' }}</span>
+                <span>{{ featured_movie.duration or '120' }} mins</span>
+            </div>
+            <a class="btn btn-primary" href="{{ url_for('movies.detail', movie_id=featured_movie.id) }}">Book Tickets</a>
+        </div>
+        <div class="hero-poster {% if not featured_movie.poster_url %}poster-fallback{% endif %}">
+            {% if featured_movie.poster_url %}
+            <img src="{{ featured_movie.poster_url }}" alt="{{ featured_movie.title }} poster" onerror="this.parentElement.classList.add('poster-fallback'); this.remove();">
+            {% else %}
+            <div class="poster-fallback-text">{{ featured_movie.title }}</div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<section class="section container catalog-shell">
+    <div class="section-head">
+        <div>
+            <p class="eyebrow">In Theatres</p>
+            <h2>Find something worth seeing on the big screen tonight.</h2>
+        </div>
+    </div>
+    {% if movies %}
+    <div class="movie-grid">
+        {% for movie in movies %}
+        <article class="movie-card">
+            <div class="movie-poster {% if not movie.poster_url %}poster-fallback{% endif %}">
+                {% if movie.poster_url %}
+                    <img src="{{ movie.poster_url }}" alt="{{ movie.title }} poster" loading="lazy" onerror="this.closest('.movie-poster').classList.add('poster-fallback'); this.remove();">
+                {% else %}
+                    <div class="poster-fallback-text">{{ movie.title }}</div>
+                {% endif %}
+                <span class="movie-rating">{{ '%.1f'|format(movie.rating or 0) }}</span>
+                <div class="movie-overlay">
+                    <a href="{{ url_for('movies.detail', movie_id=movie.id) }}" class="btn btn-primary movie-overlay-btn">View Showtimes</a>
+                </div>
+            </div>
+            <div class="movie-body">
+                <h3>{{ movie.title }}</h3>
+                <div class="genre-row">
+                    {% for tag in (movie.genre or 'Featured').split(',')[:3] %}
+                        <span class="genre-chip">{{ tag.strip() }}</span>
+                    {% endfor %}
+                </div>
+                <p>{{ movie.description[:130] }}{% if movie.description|length > 130 %}...{% endif %}</p>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <p class="eyebrow">Preparing The Lineup</p>
+        <h2>We are loading the latest films for tonight’s shows.</h2>
+        <p>This usually takes a moment after the server starts. Refresh the page shortly if the catalog is still empty.</p>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Booking Confirmed | MovieBook{% endblock %}
+{% block content %}
+<section class="section container confirmation-shell">
+    <div class="confirmation-card">
+        <div class="checkmark-circle">
+            <div class="checkmark-stem"></div>
+            <div class="checkmark-kick"></div>
+        </div>
+        <p class="eyebrow">Booking Confirmed</p>
+        <h1>Your tickets are ready</h1>
+        <p class="confirmation-copy">Your payment has been verified and your seats are secured for the show.</p>
+
+        <div class="confirmation-grid">
+            <div>
+                <span>Movie</span>
+                <strong>{{ ticket.movie.title }}</strong>
+            </div>
+            <div>
+                <span>Show</span>
+                <strong>{{ ticket.show.datetime.strftime('%d %b %Y • %I:%M %p') }}</strong>
+            </div>
+            <div>
+                <span>Screen</span>
+                <strong>{{ ticket.show.screen }}</strong>
+            </div>
+            <div>
+                <span>Seats</span>
+                <strong>{{ ticket.seat_text }}</strong>
+            </div>
+            <div>
+                <span>Amount</span>
+                <strong>INR {{ '%.2f'|format(booking.total_amount) }}</strong>
+            </div>
+            <div>
+                <span>Booking ID</span>
+                <strong class="booking-code">MB-{{ booking.id }}</strong>
+            </div>
+        </div>
+
+        <div class="confirmation-actions">
+            <a href="{{ url_for('ticket.ticket_pdf', booking_id=booking.id) }}" class="btn btn-primary">Download PDF Ticket</a>
+            <a href="{{ url_for('movies.detail', movie_id=booking.show.movie_id) }}" class="btn btn-secondary">Back to Movie</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
